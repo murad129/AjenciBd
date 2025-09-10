@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>হোম সার্ভিস এজেন্সি - আপনার বাড়ির সকল সার্ভিসের একস্থান</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Siyam Rupali', Arial, sans-serif;
+    }
+    
+    body {
+      background-color: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+      padding-top: 80px;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, #1a75bc 0%, #0c4c8a 100%);
+      color: white;
+      padding: 15px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+    
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo i {
+      margin-right: 10px;
+      color: #FFD700;
+    }
+    
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+    
+    nav ul li {
+      margin-left: 25px;
+    }
+    
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+    
+    nav ul li a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+      color: white;
+      border-radius: 10px;
+      margin-bottom: 40px;
+    }
+    
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+    
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: #FFD700;
+      color: #333;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .btn:hover {
+      background: #ffc400;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn-large {
+      padding: 15px 30px;
+      font-size: 18px;
+    }
+    
+    /* Section Titles */
+    .section-title {
+      text-align: center;
+      font-size: 32px;
+      margin: 40px 0;
+      color: #1a75bc;
+      position: relative;
+    }
+    
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #FFD700;
+      margin: 10px auto;
+      border-radius: 2px;
+    }
+    
+    /* Services Section */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+    
+    .service-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .service-icon {
+      background: #1a75bc;
+      color: white;
+      font-size: 40px;
+      padding: 25px 0;
+      text-align: center;
+    }
+    
+    .service-content {
+      padding: 20px;
+    }
+    
+    .service-content h3 {
+      color: #1a75bc;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+    
+    .service-content p {
+      color: #666;
+      margin-bottom: 20px;
+    }
+    
+    .read-more {
+      color: #1a75bc;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+    }
+    
+    .read-more i {
+      margin-left: 5px;
+      transition: all 0.3s;
+    }
+    
+    .service-card:hover .read-more i {
+      transform: translateX(5px);
+    }
+    
+    /* Service Details */
+    .service-details {
+      display: none;
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      margin: 30px 0;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .service-details.active {
+      display: block;
+      animation: fadeIn 0.5s;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .service-details h2 {
+      color: #1a75bc;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #FFD700;
+    }
+    
+    .service-details-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    
+    .service-info h3 {
+      color: #1a75bc;
+      margin: 15px 0 10px;
+    }
+    
+    .service-info ul {
+      margin-left: 20px;
+      color: #555;
+    }
+    
+    .service-info li {
+      margin-bottom: 8px;
+    }
+    
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      color: #1a75bc;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    
+    .back-btn i {
+      margin-right: 5px;
+    }
+    
+    /* Contact Section */
+    .contact-section {
+      background: white;
+      border-radius: 10px;
+      padding: 40px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 50px;
+    }
+    
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    
+    .contact-info {
+      padding-right: 20px;
+    }
+    
+    .contact-info h3 {
+      color: #1a75bc;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+    
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .contact-detail i {
+      background: #1a75bc;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 15px;
+    }
+    
+    .contact-form .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .contact-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #444;
+    }
+    
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    
+    .contact-form textarea {
+      min-height: 120px;
+    }
+    
+    /* Footer */
+    footer {
+      background: #1a2a3a;
+      color: white;
+      padding: 40px 0 20px;
+      margin-top: 50px;
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 0 20px;
+    }
+    
+    .footer-section h3 {
+      font-size: 20px;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .footer-section h3:after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 50px;
+      height: 3px;
+      background: #FFD700;
+    }
+    
+    .footer-section ul {
+      list-style: none;
+    }
+    
+    .footer-section li {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .footer-section i {
+      margin-right: 10px;
+      color: #FFD700;
+      width: 20px;
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Language Toggle */
+    .language-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 15px;
+      border-radius: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    
+    .language-toggle button {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 15px;
+      transition: all 0.3s;
+    }
+    
+    .language-toggle button.active {
+      background: #FFD700;
+      color: #333;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav ul {
+        margin-top: 20px;
+        justify-content: center;
+      }
+      
+      nav ul li {
+        margin: 0 10px;
+      }
+      
+      .service-details-content,
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero h1 {
+        font-size: 32px;
+      }
+      
+      .hero p {
+        font-size: 18px;
+      }
+      
+      .language-toggle {
+        position: relative;
+        top: 0;
+        right: 0;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <i class="fas fa-home"></i>
+        হোম সার্ভিস এজেন্সি
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">হোম</a></li>
+          <li><a href="#services">সার্ভিস</a></li>
+          <li><a href="#contact">যোগাযোগ</a></li>
+          <li><a href="#about">আমাদের সম্পর্কে</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Language Toggle -->
+  <div class="language-toggle">
+    <button class="active" onclick="changeLanguage('bn')">বাংলা</button>
+    <button onclick="changeLanguage('en')">English</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <h1>পেশাদার হোম সার্ভিস প্রদানকারী</h1>
+      <p>আমরা আপনাকে提供专业家庭服务，让您的生活更轻松。我们的专业团队提供高质量的家电维修、管道服务、电气工作和更多服务。</p>
+      <a href="#services" class="btn btn-large">আমাদের সার্ভিস</a>
+    </section>
+
+    <!-- Services Section -->
+    <h2 class="section-title" id="services">আমাদের সার্ভিসসমূহ</h2>
+    
+    <div class="services-grid">
+      <!-- Service 1 -->
+      <div class="service-card" onclick="showDetails('service1')">
+        <div class="service-icon">
+          <i class="fas fa-bolt"></i>
+        </div>
+        <div class="service-content">
+          <h3>বৈদ্যুতিক সার্ভিস</h3>
+          <p>পেশাদার বৈদ্যুতিক সার্ভিস, মেরামত ও ইনস্টলেশন সার্ভিস।</p>
+          <div class="read-more">
+            বিস্তারিত দেখুন <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Service 2 -->
+      <div class="service-card" onclick="showDetails('service2')">
+        <div class="service-icon">
+          <i class="fas fa-faucet"></i>
+        </div>
+        <div class="service-content">
+          <h3>প্লাম্বিং সার্ভিস</h3>
+          <p>পানি লিকেজ মেরামত, নল পরিবর্তন, বাথরুম ও রান্নাঘরের সকল ধরণের প্লাম্বিং কাজ।</p>
+          <div class="read-more">
+            বিস্তারিত দেখুন <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Service 3 -->
+      <div class="service-card" onclick="showDetails('service3')">
+        <div class="service-icon">
+          <i class="fas fa-wind"></i>
+        </div>
+        <div class="service-content">
+          <h3>এসি সার্ভিস</h3>
+          <p>এয়ার কন্ডিশনার পরিষ্কার, মেরামত ও রক্ষণাবেক্ষণ। বিশেষজ্ঞ টেকনিশিয়ান দ্বারা সার্ভিস।</p>
+          <div class="read-more">
+            বিস্তারিত দেখুন <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Service 1 Details -->
+    <div id="service1" class="service-details">
+      <h2>বৈদ্যুতিক সার্ভিস</h2>
+      <div class="service-details-content">
+        <div class="service-info">
+          <p>আমাদের পেশাদার ইলেকট্রিশিয়ানরা যেকোনো ধরণের বৈদ্যুতিক সমস্যা সমাধানে সক্ষম। আমরা দ্রুত এবং নিরাপদ সার্ভিস প্রদান করি।</p>
+          
+          <h3>আমাদের বৈদ্যুতিক সার্ভিস সমূহ:</h3>
+          <ul>
+            <li>বৈদ্যুতিক ওয়ায়ারিং ইনস্টলেশন</li>
+            <li>ফিউজ বক্স মেরামত ও প্রতিস্থাপন</li>
+            <li>লাইটিং ফিক্সচার ইনস্টলেশন</li>
+            <li>বৈদ্যুতিক অ্যাপ্লায়েন্স মেরামত</li>
+            <li>ইলেকট্রিক্যাল সেফটি ইনস্পেকশন</li>
+          </ul>
+        </div>
+        <div class="service-info">
+          <h3>কেন আমাদের选择 করুন?</h3>
+          <p>আমাদের所有 ইলেকট্রিশিয়ানরা লাইসেন্সপ্রাপ্ত এবং多年经验সম্পন্ন。 আমরা使用高质量的材料并且提供保修服务。</p>
+          
+          <h3>সার্ভিস চার্জ:</h3>
+          <ul>
+            <li>বেসিক সার্ভিস কল: ৳ ৩০০</li>
+            <li>ওয়ায়ারিং ইনস্টলেশন: ৳ ১৫০০ থেকে শুরু</li>
+            <li>লাইটিং ফিক্সচার: ৳ ৫০০ থেকে শুরু</li>
+            <li>ফিউজ বক্স মেরামত: ৳ ১০০০ থেকে শুরু</li>
+          </ul>
+        </div>
+      </div>
+      <div class="back-btn" onclick="hideDetails('service1')">
+        <i class="fas fa-arrow-left"></i> সার্ভিস তালিকায় ফিরে যান
+      </div>
+    </div>
+    
+    <!-- Contact Section -->
+    <h2 class="section-title" id="contact">যোগাযোগ করুন</h2>
+    
+    <section class="contact-section">
+      <div class="contact-container">
+        <div class="contact-info">
+          <h3>আমাদের সাথে যোগাযোগ করুন</h3>
+          
+          <div class="contact-detail">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h4>ঠিকানা</h4>
+              <p>১২৩ ম ain রোড, ঢাকা, বাংলাদেশ</p>
+            </div>
+          </div>
+          
+          <div class="contact-detail">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h4>ফোন</h4>
+              <p>+৮৮০ ১৭XX-XXXXXX</p>
+            </div>
+          </div>
+          
+          <div class="contact-detail">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h4>ইমেইল</h4>
+              <p>info@homeservice.com</p>
+            </div>
+          </div>
+          
+          <div class="contact-detail">
+            <i class="fas fa-clock"></i>
+            <div>
+              <h4>কার্যসময়</h4>
+              <p>শনিবার - বৃহস্পতিবার: সকাল ৯টা - রাত ১০টা</p>
+              <p>শুক্রবার: বিকাল ৩টা - রাত ১০টা</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-form">
+          <h3>দ্রুত বার্তা পাঠান</h3>
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">আপনার নাম</label>
+              <input type="text" id="name" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">ফোন নম্বর</label>
+              <input type="tel" id="phone" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">ইমেইল</label>
+              <input type="email" id="email">
+            </div>
+            
+            <div class="form-group">
+              <label for="message">বার্তা</label>
+              <textarea id="message" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn">বার্তা পাঠান</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>আমাদের সম্পর্কে</h3>
+          <p>আমরা একটি পেশাদার হোম সার্ভিস প্রদানকারী সংস্থা। ২০১০ সাল থেকে আমরা নির্ভরযোগ্য সার্ভিস প্রদান করে আসছি।</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>দ্রুত লিংক</h3>
+          <ul>
+            <li><a href="#home"><i class="fas fa-angle-right"></i> হোম</a></li>
+            <li><a href="#services"><i class="fas fa-angle-right"></i> সার্ভিস</a></li>
+            <li><a href="#contact"><i class="fas fa-angle-right"></i> যোগাযোগ</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h3>যোগাযোগ</h3>
+          <ul>
+            <li><i class="fas fa-map-marker-alt"></i> ১২৩ ম ain রোড, ঢাকা</li>
+            <li><i class="fas fa-phone"></i> +৮৮০ ১৭XX-XXXXXX</li>
+            <li><i class="fas fa-envelope"></i> info@homeservice.com</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; ২০২৩ হোম সার্ভিস এজেন্সি। সকল حقوق محفوظة।</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Service details functionality
+    function showDetails(serviceId) {
+      // Hide all service details
+      document.querySelectorAll('.service-details').forEach(detail => {
+        detail.classList.remove('active');
+      });
+      
+      // Show the selected service details
+      document.getElementById(serviceId).classList.add('active');
+      
+      // Scroll to the details section
+      document.getElementById(serviceId).scrollIntoView({behavior: 'smooth'});
+    }
+    
+    function hideDetails(serviceId) {
+      // Hide the service details
+      document.getElementById(serviceId).classList.remove('active');
+      
+      // Scroll back to services
+      document.getElementById('services').scrollIntoView({behavior: 'smooth'});
+    }
+    
+    // Contact form handling
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('আপনার বার্তা পাঠানো হয়েছে। আমরা শীঘ্রই যোগাযোগ করব।');
+      this.reset();
+    });
+    
+    // Language toggle functionality
+    function changeLanguage(lang) {
+      const buttons = document.querySelectorAll('.language-toggle button');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      // In a real implementation, you would change the actual content
+      // For this demo, we'll just show an alert
+      if (lang === 'en') {
+        alert('Switching to English language');
+      } else {
+        alert('বাংলা ভাষায় পরিবর্তন করা হচ্ছে');
+      }
+    }
+  </script>
+</body>
+</html>
